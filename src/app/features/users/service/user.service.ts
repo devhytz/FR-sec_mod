@@ -8,6 +8,8 @@ import { User } from '../models/user.interface';
   providedIn: 'root'
 })
 
+// El service es el encargado de la comunicación con el backend!!!!
+// y despues le pasa los datos al list.component.ts que es el controlador
 export class UserService {
 
   constructor(private http: HttpClient) { }

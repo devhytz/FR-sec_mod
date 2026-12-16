@@ -1,0 +1,41 @@
+@if (rows.length > 0) {
+  <div class="table-wrapper">
+    <table class="generic-table">
+      <caption class="visually-hidden">{{ caption }}</caption>
+      <thead>
+        <tr>
+          @for (column of columns; track column.key) {
+            <th scope="col">{{ column.label }}</th>
+          }
+          @if (actions.length > 0) {
+            <th scope="col">Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row) {
+          <tr>
+            @for (column of columns; track column.key) {
+              <td>{{ column.format ? column.format(row) : row[column.key] }}</td>
+            }
+            @if (actions.length > 0) {
+              <td class="table-actions">
+                @for (action of actions; track action.id) {
+                  <button
+                    type="button"
+                    class="table-action"
+                    (click)="actionTriggered.emit({ action: action.id, row: row })"
+                  >
+                    {{ action.label }}
+                  </button>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="table-empty">{{ emptyMessage }}</p>
+}

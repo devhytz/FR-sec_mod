@@ -1,0 +1,81 @@
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+}
+
+.generic-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.generic-table th,
+.generic-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.generic-table thead {
+  color: #475569;
+  background: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.generic-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.generic-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.table-actions {
+  white-space: nowrap;
+}
+
+.table-action {
+  padding: 0.4rem 0.75rem;
+  color: #fff;
+  background: #0ea5b7;
+  border: 0;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.table-action:hover {
+  background: #0b8492;
+}
+
+.table-action:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+}
+
+.table-empty {
+  margin: 0;
+  padding: 1.5rem;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .generic-table {
+    min-width: 36rem;
+  }
+}
