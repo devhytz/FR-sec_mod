@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { BlankComponent } from './layouts/blank/blank.component';
 import { FullComponent } from './layouts/full/full.component';
 
 export const routes: Routes = [
@@ -9,23 +8,8 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: '/dashboard',
-        pathMatch: 'full',
-      },
-      {
-        path: 'dashboard',
-        loadComponent: () =>
-          import('./pages/starter/starter.component').then(
-            (m) => m.StarterComponent
-          ),
-        data: {
-          title: 'Dashboard',
-        },
+        loadChildren: () => import('./features/users/users.routes').then((module) => module.USERS_ROUTES),
       },
     ],
-  },
-  {
-    path: '**',
-    redirectTo: '/dashboard',
   },
 ];

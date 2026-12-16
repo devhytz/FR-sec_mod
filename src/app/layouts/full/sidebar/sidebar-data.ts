@@ -5,9 +5,9 @@ export const navItems: NavItem[] = [
     navCap: 'Home',
   },
   {
-    displayName: 'Dashboard',
+    displayName: 'Usuarios',
     iconName: 'solar:atom-line-duotone',
-    route: '/dashboard',
+    route: '/users/list',
   },
 
   {
