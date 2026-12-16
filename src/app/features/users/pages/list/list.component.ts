@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../service/user.service';
 import { User } from '../../models/user.interface';
-import Swal from 'sweetalert2';
+import { toast } from 'ngx-sonner';
 import { GenericTableComponent } from '../../../../components/tables/generic-table.component';
 import {
   TableAction,
@@ -45,6 +45,7 @@ export class ListComponent implements OnInit {
   list() {      // El suscribe es lo mismo que el await, espera a que el método devuelva lo que debe devolver.
     this.service.list().subscribe(data => {
       this.users = data
+      toast.success('Users loaded successfully')
       console.log(JSON.stringify(this.users))
 
       // YA FUNCIONA!, este es el controlador que recibe los datos, el service es quien hace la comunicación con el backend
@@ -52,11 +53,7 @@ export class ListComponent implements OnInit {
   }
 
   view(id: number) {
-    Swal.fire({
-      title: "Vieja lunanzas",
-      text: "Mira mi frontend",
-      icon: "warning"
-    });
+    toast.warning('Esa función no ha sido implementada aún')
   }
 
   handleTableAction(event: TableActionEvent<User>): void {
