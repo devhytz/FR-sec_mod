@@ -4,11 +4,26 @@ import { FullComponent } from './layouts/full/full.component';
 export const routes: Routes = [
   {
     path: '',
+    redirectTo: 'auth/login',
+    pathMatch: 'full',
+  },
+  {
+    path: 'auth',
+    loadChildren: () =>
+      import('./features/auth/auth.routes').then(
+        (module) => module.AUTH_ROUTES
+      ),
+  },
+  {
+    path: '',
     component: FullComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./features/users/users.routes').then((module) => module.USERS_ROUTES),
+        loadChildren: () =>
+          import('./features/users/users.routes').then(
+            (module) => module.USERS_ROUTES
+          ),
       },
     ],
   },

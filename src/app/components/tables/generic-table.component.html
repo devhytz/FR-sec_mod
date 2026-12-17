@@ -1,32 +1,64 @@
+
 @if (rows.length > 0) {
   <div class="table-wrapper">
     <table class="generic-table">
       <caption class="visually-hidden">{{ caption }}</caption>
+
       <thead>
         <tr>
           @for (column of columns; track column.key) {
             <th scope="col">{{ column.label }}</th>
           }
+
           @if (actions.length > 0) {
-            <th scope="col">Actions</th>
+            <th scope="col">Acciones</th>
           }
         </tr>
       </thead>
+
       <tbody>
         @for (row of rows; track row) {
           <tr>
             @for (column of columns; track column.key) {
-              <td>{{ column.format ? column.format(row) : row[column.key] }}</td>
+              <td>
+                {{ column.format ? column.format(row) : row[column.key] }}
+              </td>
             }
+
             @if (actions.length > 0) {
               <td class="table-actions">
                 @for (action of actions; track action.id) {
                   <button
                     type="button"
                     class="table-action"
+                    [class.table-action--delete]="action.id === 'delete'"
+                    [class.table-action--update]="action.id === 'update'"
+                    [class.table-action--default]="action.id !== 'delete' && action.id !== 'update'"
                     (click)="actionTriggered.emit({ action: action.id, row: row })"
                   >
-                    {{ action.label }}
+                    @switch (action.id) {
+                      @case ('delete') {
+                        <i class="bi bi-trash3-fill" aria-hidden="true"></i>
+                      }
+
+                      @case ('update') {
+                        <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                      }
+
+                      @case ('view') {
+                        <i class="bi bi-eye-fill" aria-hidden="true"></i>
+                      }
+
+                      @case ('details') {
+                        <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+                      }
+
+                      @default {
+                        <i class="bi bi-gear-fill" aria-hidden="true"></i>
+                      }
+                    }
+
+                    <span>{{ action.label }}</span>
                   </button>
                 }
               </td>

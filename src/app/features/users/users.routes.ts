@@ -28,6 +28,13 @@ export const USERS_ROUTES: Routes = [
             (module) => module.CreateComponent
           ),
       },
+      {
+        path: 'update/:id',
+        loadComponent: () =>
+          import('./pages/update/update.component').then(
+            (module) => module.UpdateComponent
+          ),
+      },
     ],
   },
   {

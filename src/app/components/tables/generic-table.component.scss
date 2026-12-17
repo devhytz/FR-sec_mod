@@ -1,7 +1,13 @@
+
+/* =========================================
+   CONTENEDOR DE TABLA
+========================================= */
+
 .table-wrapper {
   overflow-x: auto;
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
+  background: #ffffff;
 }
 
 .generic-table {
@@ -16,66 +22,317 @@
   border-bottom: 1px solid #e2e8f0;
 }
 
+/* Encabezado */
 .generic-table thead {
-  color: #475569;
-  background: #f8fafc;
+  color: #334155;
+  background: linear-gradient(135deg, #ecfeff, #f0fdfa);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
+.generic-table thead th {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Filas */
 .generic-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.generic-table tbody tr:hover {
-  background: #f8fafc;
+.generic-table tbody tr {
+  transition: background 0.25s ease;
 }
+
+.generic-table tbody tr:hover {
+  background: #f0fdff;
+}
+
+
+/* =========================================
+   CONTENEDOR DE BOTONES
+========================================= */
 
 .table-actions {
-  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 220px;
 }
+
+
+/* =========================================
+   ESTILO GENERAL DE BOTONES
+========================================= */
 
 .table-action {
-  padding: 0.4rem 0.75rem;
-  color: #fff;
-  background: #0ea5b7;
-  border: 0;
-  border-radius: 0.375rem;
-  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+
+  box-sizing: border-box;
+  min-width: 95px;
+  padding: 0.6rem 0.9rem;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+
   font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 2px 5px rgba(8, 145, 178, 0.18);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    filter 0.25s ease;
 }
 
-.table-action:hover {
-  background: #0b8492;
+
+/* =========================================
+   ICONOS
+========================================= */
+
+.table-action i {
+  font-size: 1.1rem;
+  line-height: 1;
 }
+
+.table-action span {
+  line-height: 1.1;
+}
+
+
+/* =========================================
+   PRIMER BOTÓN - CONSULTAR
+   CIAN CON TEXTO BLANCO
+========================================= */
+
+/* =========================================
+   BOTÓN VIEW - AZUL CLARO
+========================================= */
+
+.table-action--default {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #60a5fa,
+    #3b82f6,
+    #2563eb
+  );
+
+  border: 1px solid transparent;
+
+  box-shadow:
+    0 2px 6px rgba(59, 130, 246, 0.20);
+
+  transition: all 0.35s ease-in-out;
+}
+
+.table-action--default:hover {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #93c5fd,
+    #60a5fa,
+    #3b82f6
+  );
+
+  box-shadow:
+    0 5px 14px rgba(59, 130, 246, 0.30);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   SEGUNDO BOTÓN - EDITAR
+   BLANCO CON TEXTO CIAN
+========================================= */
+
+.table-action--update {
+  color: #0891b2;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #ecfeff
+  );
+
+  border: 1px solid #06b6d4;
+
+  box-shadow:
+    0 2px 5px rgba(8, 145, 178, 0.1);
+}
+
+.table-action--update:hover {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #22d3ee,
+    #0891b2
+  );
+
+  border-color: #0891b2;
+
+  box-shadow:
+    0 5px 12px rgba(8, 145, 178, 0.25);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   TERCER BOTÓN - ELIMINAR
+   CIAN CON TEXTO BLANCO
+========================================= */
+
+/* =========================================
+   BOTÓN ELIMINAR - BLANCO CON ROJO
+========================================= */
+
+.table-action--delete {
+  color: #dc2626;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #fef2f2
+  );
+
+  border: 1px solid #ef4444;
+
+  box-shadow:
+    0 2px 5px rgba(220, 38, 38, 0.10);
+
+  transition: all 0.35s ease-in-out;
+}
+
+/* ICONO ROJO */
+.table-action--delete i {
+  color: #dc2626;
+  transition: color 0.35s ease-in-out;
+}
+
+/* HOVER - ROJO CON ICONO BLANCO */
+.table-action--delete:hover {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626,
+    #b91c1c
+  );
+
+  border-color: #dc2626;
+
+  box-shadow:
+    0 5px 14px rgba(220, 38, 38, 0.28);
+
+  transform: translateY(-2px);
+}
+
+/* ICONO BLANCO AL HOVER */
+.table-action--delete:hover i {
+  color: #ffffff;
+}
+
+
+/* =========================================
+   EFECTO AL PRESIONAR
+========================================= */
+
+.table-action:active {
+  transform: scale(0.96);
+  filter: brightness(0.94);
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
 
 .table-action:focus-visible {
-  outline: 2px solid #0f172a;
-  outline-offset: 2px;
+  outline: 3px solid #0e7490;
+  outline-offset: 3px;
 }
+
+
+/* =========================================
+   TABLA VACÍA
+========================================= */
 
 .table-empty {
   margin: 0;
   padding: 1.5rem;
+
   color: #64748b;
   background: #f8fafc;
+
   border: 1px dashed #cbd5e1;
   border-radius: 0.75rem;
+
   text-align: center;
 }
+
+
+/* =========================================
+   TEXTO OCULTO ACCESIBLE
+========================================= */
 
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
+
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+
   white-space: nowrap;
   clip-path: inset(50%);
 }
 
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 600px) {
   .generic-table {
     min-width: 36rem;
+  }
+
+  .table-actions {
+    min-width: 220px;
+  }
+}
+
+
+/* =========================================
+   REDUCIR MOVIMIENTO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .table-action,
+  .generic-table tbody tr {
+    transition: none;
   }
 }

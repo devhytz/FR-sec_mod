@@ -1,6 +1,14 @@
 <header class="page-header">
   <p class="page-header__eyebrow">Account management</p>
-  <h2 class="page-header__title">Users</h2>
+  <div class="page-header__title-row">
+    <h2 class="page-header__title">Users</h2>
+    <a class="create-user-button" routerLink="/users/create" aria-label="Create user">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>Create User</span>
+    </a>
+  </div>
   <p class="page-header__description">
     Review registered accounts and their two-factor authentication status.
   </p>

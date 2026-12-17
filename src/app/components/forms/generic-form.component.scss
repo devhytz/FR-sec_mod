@@ -1,0 +1,277 @@
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+:host {
+  display: block;
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.generic-form {
+  box-sizing: border-box;
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: 2rem;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+
+  box-shadow:
+    0 0.75rem 2rem rgb(15 23 42 / 8%),
+    0 2px 5px rgb(15 23 42 / 3%);
+}
+
+/* =========================================
+   TÍTULO
+========================================= */
+
+.generic-form__title {
+  margin: 0 0 1.5rem;
+
+  color: #172033;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.generic-form__fields {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.generic-form__field {
+  display: grid;
+  gap: 0.5rem;
+
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Inputs */
+.generic-form__field input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+
+  color: #172033;
+  background: #ffffff;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 0.55rem;
+
+  font: inherit;
+  font-weight: 400;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.generic-form__field input:hover {
+  border-color: #94a3b8;
+}
+
+.generic-form__field input:focus {
+  border-color: #2563a6;
+  outline: none;
+
+  box-shadow:
+    0 0 0 3px rgb(37 99 166 / 14%);
+}
+
+/* =========================================
+   CHECKBOX
+========================================= */
+
+.generic-form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.generic-form__checkbox input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #2563a6;
+  cursor: pointer;
+}
+
+/* =========================================
+   CONTENEDOR DE BOTONES
+========================================= */
+
+.generic-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+
+  margin-top: 2rem;
+}
+
+/* =========================================
+   ESTILO GENERAL DE BOTONES
+========================================= */
+
+.generic-form__button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.7rem 1.25rem;
+
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+
+  cursor: pointer;
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* =========================================
+   BOTÓN CANCELAR - GRIS AZULADO
+========================================= */
+
+.generic-form__button--cancel {
+  color: #334155;
+
+  background: linear-gradient(
+    135deg,
+    #f1f5f9,
+    #e2e8f0
+  );
+
+  border-color: #cbd5e1;
+
+  box-shadow:
+    0 2px 4px rgb(15 23 42 / 5%);
+}
+
+.generic-form__button--cancel:hover {
+  color: #1e293b;
+
+  background: linear-gradient(
+    135deg,
+    #e2e8f0,
+    #cbd5e1
+  );
+
+  box-shadow:
+    0 4px 10px rgb(15 23 42 / 10%);
+
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   BOTÓN GUARDAR - VERDE ESMERALDA
+========================================= */
+
+.generic-form__button--submit {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #25AA87,
+    #159A75,
+    #107A5D
+  );
+
+  box-shadow:
+    0 3px 7px rgb(21 154 117 / 22%);
+}
+
+.generic-form__button--submit:hover {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #159A75,
+    #107A5D
+  );
+
+  box-shadow:
+    0 5px 13px rgb(21 154 117 / 32%);
+
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   EFECTO AL PRESIONAR
+========================================= */
+
+.generic-form__button:active {
+  transform: scale(0.97);
+  filter: brightness(0.95);
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.generic-form__button:focus-visible {
+  outline: 3px solid #334155;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ESTADO DESHABILITADO
+========================================= */
+
+.generic-form__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .generic-form {
+    padding: 1.25rem;
+  }
+
+  .generic-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .generic-form__button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   REDUCIR MOVIMIENTO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .generic-form__button,
+  .generic-form__field input {
+    transition: none;
+  }
+}

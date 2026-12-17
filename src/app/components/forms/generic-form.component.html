@@ -1,0 +1,44 @@
+<section class="generic-form">
+  <h2 class="generic-form__title">{{ title }}</h2>
+
+  <form (ngSubmit)="submit()">
+    <div class="generic-form__fields">
+      @for (field of fields; track field.name) {
+        @if (field.type === 'checkbox') {
+          <label class="generic-form__checkbox">
+            <input
+              type="checkbox"
+              [name]="field.name"
+              [(ngModel)]="formData[field.name]"
+            />
+            <span>{{ field.label }}</span>
+          </label>
+        } @else {
+          <label class="generic-form__field">
+            <span>{{ field.label }}</span>
+            <input
+              [type]="field.type"
+              [name]="field.name"
+              [placeholder]="field.placeholder ?? ''"
+              [required]="field.required ?? false"
+              [(ngModel)]="formData[field.name]"
+            />
+          </label>
+        }
+      }
+    </div>
+
+    <div class="generic-form__actions">
+      <button
+        type="button"
+        class="generic-form__button generic-form__button--cancel"
+        (click)="cancelled.emit()"
+      >
+        Cancel
+      </button>
+      <button type="submit" class="generic-form__button generic-form__button--submit">
+        {{ submitLabel }}
+      </button>
+    </div>
+  </form>
+</section>

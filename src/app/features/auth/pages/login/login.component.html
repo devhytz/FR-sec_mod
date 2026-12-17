@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="card">
+
+    <!-- Panel visual -->
+    <aside class="visual" aria-hidden="true">
+      <svg class="shield-art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#111" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#111" stop-opacity=".03"/>
+          </linearGradient>
+          <linearGradient id="shieldStroke" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#111"/>
+            <stop offset="1" stop-color="#111" stop-opacity=".35"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#111" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#111" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Resplandor y anillos -->
+        <circle cx="200" cy="250" r="190" fill="url(#glow)"/>
+        <circle cx="200" cy="250" r="230" fill="none" stroke="#111" stroke-opacity=".05"/>
+        <circle cx="200" cy="250" r="180" fill="none" stroke="#111" stroke-opacity=".08"/>
+        <circle cx="200" cy="250" r="130" fill="none" stroke="#111" stroke-opacity=".12"/>
+        <circle cx="200" cy="250" r="105" fill="none" stroke="#111" stroke-opacity=".3" stroke-dasharray="2 8" stroke-linecap="round"/>
+
+        <!-- Nodos sobre los anillos -->
+        <g fill="#111">
+          <circle cx="330" cy="250" r="4" fill-opacity=".9"/>
+          <circle cx="70" cy="250" r="3" fill-opacity=".6"/>
+          <circle cx="292" cy="342" r="3" fill-opacity=".7"/>
+          <circle cx="108" cy="158" r="3" fill-opacity=".7"/>
+          <circle cx="200" cy="70" r="4" fill-opacity=".8"/>
+          <circle cx="200" cy="430" r="3" fill-opacity=".5"/>
+          <circle cx="352" cy="140" r="2.5" fill-opacity=".5"/>
+          <circle cx="48" cy="360" r="2.5" fill-opacity=".5"/>
+        </g>
+
+        <!-- Escudo -->
+        <path d="M200 150 L272 177 V246 C272 294 241 328 200 348 C159 328 128 294 128 246 V177 Z"
+              fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M200 166 L258 188 V246 C258 285 233 313 200 330 C167 313 142 285 142 246 V188 Z"
+              fill="none" stroke="#111" stroke-opacity=".25" stroke-width="1.5" stroke-linejoin="round"/>
+
+        <!-- Candado -->
+        <path d="M184 238 v-14 a16 16 0 0 1 32 0 v14" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <rect x="174" y="238" width="52" height="42" rx="9" fill="#111"/>
+        <circle cx="200" cy="255" r="5.5" fill="#fff"/>
+        <rect x="197.8" y="258" width="4.4" height="11" rx="2.2" fill="#fff"/>
+      </svg>
+    </aside>
+
+    <!-- Formulario -->
+    <section class="panel">
+      <h1>Security Module</h1>
+      <p class="sub">Enter your credentials to access</p>
+
+      <form (ngSubmit)="login()">
+        <div class="field">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3"/>
+            <path d="m4 7.5 8 6 8-6"/>
+          </svg>
+          <input type="email" id="email" name="email" placeholder=" " autocomplete="email" [(ngModel)]="theUser.email" required>
+          <label for="email">Email</label>
+        </div>
+
+        <div class="field">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="10.5" width="16" height="10" rx="3"/>
+            <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+          </svg>
+          <input type="password" id="password" name="password" placeholder=" " autocomplete="current-password" [(ngModel)]="theUser.password" required>
+          <label for="password">Password</label>
+        </div>
+
+        <a class="forgot" href="#">Forgot password?</a>
+
+        <button type="submit" class="submit">Log in</button>
+      </form>
+
+      <p class="signup">No account? <a href="#"> Register</a></p>
+    </section>
+
+  </main>
+</body>
+</html>

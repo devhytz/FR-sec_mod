@@ -1,1 +1,7 @@
-<p>Creando usuarios!</p>
+<app-generic-form
+  title="Create User"
+  submitLabel="Create"
+  [fields]="fields"
+  (submitted)="createUser($event)"
+  (cancelled)="cancel()"
+></app-generic-form>

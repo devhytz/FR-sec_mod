@@ -1,0 +1,8 @@
+<app-generic-form
+  title="Update User"
+  submitLabel="Save Changes"
+  [fields]="fields"
+  [initialData]="initialData"
+  (submitted)="update($event)"
+  (cancelled)="cancel()"
+></app-generic-form>
