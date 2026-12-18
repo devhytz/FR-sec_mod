@@ -1,0 +1,8 @@
+<app-generic-table
+  [columns]="columns"
+  [rows]="roles"
+  [actions]="actions"
+  caption="Roles"
+  emptyMessage="No roles found."
+  (actionTriggered)= "handleTableAction($event)"
+></app-generic-table>

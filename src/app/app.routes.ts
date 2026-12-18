@@ -19,10 +19,17 @@ export const routes: Routes = [
     component: FullComponent,
     children: [
       {
-        path: '',
+        path: 'users',
         loadChildren: () =>
           import('./features/users/users.routes').then(
             (module) => module.USERS_ROUTES
+          ),
+      },
+      {
+        path: 'roles',
+        loadChildren: () =>
+          import('./features/roles/roles.routes').then(
+            (module) => module.ROLES_ROUTES
           ),
       },
     ],

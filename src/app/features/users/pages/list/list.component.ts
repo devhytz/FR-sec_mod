@@ -35,7 +35,7 @@ export class ListComponent implements OnInit {
   readonly actions: TableAction[] = [
     { id: 'view', label: '' },
     { id: 'update', label: '' },
-    { id: 'delete', label: '' },
+    { id: 'delete', label: '' }
   ]
 
   constructor(private service: UserService, private router: Router) {
