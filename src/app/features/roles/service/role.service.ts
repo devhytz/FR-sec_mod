@@ -15,5 +15,9 @@ export class RoleService {
   list(): Observable<Role[]> {
     return this.http.get<Role[]>(`${environment.security_module}/roles`)
   }
+
+  create(role: Role): Observable<Role> {
+    return this.http.post<Role>(`${environment.security_module}/roles`, role)
+  }
   
 }

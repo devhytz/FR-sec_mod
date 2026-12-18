@@ -8,7 +8,7 @@ import { GenericTableComponent } from 'src/app/components/tables/generic-table.c
 
 @Component({
   selector: 'app-list',
-  imports: [GenericTableComponent],
+  imports: [GenericTableComponent, RouterLink],
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',
 })

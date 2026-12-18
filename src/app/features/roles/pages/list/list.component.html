@@ -1,8 +1,24 @@
+<header class="page-header">
+  <p class="page-header__eyebrow">Role management</p>
+  <div class="page-header__title-row">
+    <h2 class="page-header__title">Roles</h2>
+    <a class="create-user-button" routerLink="/roles/create" aria-label="Create role">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>Create Role</span>
+    </a>
+  </div>
+  <p class="page-header__description">
+    Review and manage the roles available in the system.
+  </p>
+</header>
+
 <app-generic-table
   [columns]="columns"
   [rows]="roles"
   [actions]="actions"
   caption="Roles"
   emptyMessage="No roles found."
-  (actionTriggered)= "handleTableAction($event)"
+  (actionTriggered)="handleTableAction($event)"
 ></app-generic-table>

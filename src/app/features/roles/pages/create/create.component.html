@@ -1,1 +1,7 @@
-<p>create works!</p>
+<app-generic-form
+  title="Create Role"
+  submitLabel="Create"
+  [fields]="fields"
+  (submitted)="createRole($event)"
+  (cancelled)="cancel()"
+></app-generic-form>
